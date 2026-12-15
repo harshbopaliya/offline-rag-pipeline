@@ -1,0 +1,36 @@
+{"id": "q01", "question": "What is the flight time of the Kestrel K2 drone?", "gold_doc": "01_company_overview.md", "answer": "47 minutes"}
+{"id": "q02", "question": "Who founded Lumora Labs?", "gold_doc": "01_company_overview.md", "answer": "Ira Deshmukh"}
+{"id": "q03", "question": "How many drones can one Heron ground station service?", "gold_doc": "01_company_overview.md", "answer": "4"}
+{"id": "q04", "question": "How many employees does Lumora Labs have?", "gold_doc": "01_company_overview.md", "answer": "212"}
+{"id": "q05", "question": "How many days of paid annual leave do full-time employees get?", "gold_doc": "02_leave_policy.md", "answer": "24 days"}
+{"id": "q06", "question": "How many unused annual leave days can be carried over?", "gold_doc": "02_leave_policy.md", "answer": "8"}
+{"id": "q07", "question": "How long is paid parental leave for primary caregivers?", "gold_doc": "02_leave_policy.md", "answer": "26 weeks"}
+{"id": "q08", "question": "When is a medical certificate required for sick leave?", "gold_doc": "02_leave_policy.md", "answer": "3 consecutive days"}
+{"id": "q09", "question": "What is the daily meal allowance in Europe during business travel?", "gold_doc": "03_expense_policy.md", "answer": "EUR 60"}
+{"id": "q10", "question": "What is the hotel cap per night in metro cities?", "gold_doc": "03_expense_policy.md", "answer": "9,000"}
+{"id": "q11", "question": "Within how many days must expense claims be submitted?", "gold_doc": "03_expense_policy.md", "answer": "30 days"}
+{"id": "q12", "question": "When is premium economy allowed on flights?", "gold_doc": "03_expense_policy.md", "answer": "8 hours"}
+{"id": "q13", "question": "How quickly must the primary on-call engineer acknowledge a page?", "gold_doc": "04_oncall_runbook.md", "answer": "5 minutes"}
+{"id": "q14", "question": "What is the name of the Kafka consumer group to check during a telemetry outage?", "gold_doc": "04_oncall_runbook.md", "answer": "fleet-telemetry-v3"}
+{"id": "q15", "question": "What counts as a SEV1 incident for the fleet platform?", "gold_doc": "04_oncall_runbook.md", "answer": "25%"}
+{"id": "q16", "question": "Within how many business days must a SEV1 postmortem be published?", "gold_doc": "04_oncall_runbook.md", "answer": "5 business days"}
+{"id": "q17", "question": "What is the Fleet API rate limit on the standard plan?", "gold_doc": "05_api_reference.md", "answer": "600 requests per minute"}
+{"id": "q18", "question": "Which header carries the Fleet API key?", "gold_doc": "05_api_reference.md", "answer": "X-Lumora-Key"}
+{"id": "q19", "question": "How many times are webhook deliveries retried?", "gold_doc": "05_api_reference.md", "answer": "8 times"}
+{"id": "q20", "question": "After how many days do Fleet API keys expire?", "gold_doc": "05_api_reference.md", "answer": "180 days"}
+{"id": "q21", "question": "What is the minimum password length for employee accounts?", "gold_doc": "06_security_policy.md", "answer": "14 characters"}
+{"id": "q22", "question": "How is customer site imagery classified?", "gold_doc": "06_security_policy.md", "answer": "Confidential"}
+{"id": "q23", "question": "Where are the flight control firmware signing keys stored?", "gold_doc": "06_security_policy.md", "answer": "hardware security module"}
+{"id": "q24", "question": "Which release introduced offline missions?", "gold_doc": "07_release_notes.md", "answer": "4.3"}
+{"id": "q25", "question": "What recall did the BladeScan model reach?", "gold_doc": "07_release_notes.md", "answer": "94.1%"}
+{"id": "q26", "question": "When was the REST v1 API shut down?", "gold_doc": "07_release_notes.md", "answer": "30 June 2026"}
+{"id": "q27", "question": "How many approvals do changes to flight-control code require?", "gold_doc": "08_engineering_practices.md", "answer": "two"}
+{"id": "q28", "question": "When are deploys frozen?", "gold_doc": "08_engineering_practices.md", "answer": "Friday 16:00"}
+{"id": "q29", "question": "What is the minimum unit test coverage for backend services?", "gold_doc": "08_engineering_practices.md", "answer": "80%"}
+{"id": "q30", "question": "How long is the warranty on Kestrel drones?", "gold_doc": "09_customer_support.md", "answer": "2-year"}
+{"id": "q31", "question": "What is the first response time for enterprise priority issues?", "gold_doc": "09_customer_support.md", "answer": "1 hour"}
+{"id": "q32", "question": "How long is the probation period?", "gold_doc": "10_onboarding.md", "answer": "3 months"}
+{"id": "q33", "question": "What is the annual learning budget per employee?", "gold_doc": "10_onboarding.md", "answer": "60,000"}
+{"id": "u01", "question": "What is the stock price of Lumora Labs?", "gold_doc": null, "answer": null}
+{"id": "u02", "question": "Who won the 2018 FIFA World Cup?", "gold_doc": null, "answer": null}
+{"id": "u03", "question": "What is the recipe for butter chicken?", "gold_doc": null, "answer": null}

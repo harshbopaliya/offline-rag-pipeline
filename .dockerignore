@@ -1,0 +1,5 @@
+.venv
+data/index
+reports
+.git
+**/__pycache__

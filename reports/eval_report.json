@@ -1,0 +1,137 @@
+{
+  "retrieval": [
+    {
+      "mode": "bm25",
+      "n": 33,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "misses": []
+    },
+    {
+      "mode": "dense",
+      "n": 33,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "misses": []
+    },
+    {
+      "mode": "hybrid",
+      "n": 33,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "misses": []
+    }
+  ],
+  "config": {
+    "chunks": 36,
+    "documents": 10,
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "generator": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "retrieval_mode": "hybrid",
+    "top_k": 4
+  },
+  "naive": {
+    "answerable": 33,
+    "unanswerable": 3,
+    "answer_accuracy": 0.0,
+    "citation_accuracy": 0.0,
+    "false_refusal_rate": 0.0,
+    "abstention_rate": 0.0,
+    "mean_groundedness": null,
+    "latency_p50_ms": 3634.1,
+    "latency_max_ms": 16969.1,
+    "mode": "naive",
+    "examples": [
+      {
+        "id": "q01",
+        "question": "What is the flight time of the Kestrel K2 drone?",
+        "expected": "47 minutes",
+        "answer": "The Kestrel K2 drone has an estimated flight time of 10 minutes, depending on its altitude and speed.",
+        "refused": false
+      },
+      {
+        "id": "q02",
+        "question": "Who founded Lumora Labs?",
+        "expected": "Ira Deshmukh",
+        "answer": "Lumina Labs was founded by Dr. Elara Vex, an AI researcher and inventor known for her work on artificial intelligence and robotics.",
+        "refused": false
+      },
+      {
+        "id": "q03",
+        "question": "How many drones can one Heron ground station service?",
+        "expected": "4",
+        "answer": "One Heron ground station can serve up to 100 drones.",
+        "refused": false
+      },
+      {
+        "id": "q04",
+        "question": "How many employees does Lumora Labs have?",
+        "expected": "212",
+        "answer": "Lumora Labs has 10 employees.",
+        "refused": false
+      },
+      {
+        "id": "q05",
+        "question": "How many days of paid annual leave do full-time employees get?",
+        "expected": "24 days",
+        "answer": "Full-time employees typically receive 10 paid annual leaves per year, but this can vary depending on their company and location.",
+        "refused": false
+      }
+    ]
+  },
+  "rag": {
+    "answerable": 33,
+    "unanswerable": 3,
+    "answer_accuracy": 0.8485,
+    "citation_accuracy": 0.9697,
+    "false_refusal_rate": 0.0,
+    "abstention_rate": 0.6667,
+    "mean_groundedness": 0.9324,
+    "latency_p50_ms": 3406.2,
+    "latency_max_ms": 7448.7,
+    "mode": "rag",
+    "examples": [
+      {
+        "id": "q01",
+        "question": "What is the flight time of the Kestrel K2 drone?",
+        "expected": "47 minutes",
+        "answer": "The flight time of the Kestrel K2 drone is 47 minutes.",
+        "refused": false
+      },
+      {
+        "id": "q02",
+        "question": "Who founded Lumora Labs?",
+        "expected": "Ira Deshmukh",
+        "answer": "Ira Deshmukh and Tomas Varga founded Lumora Labs in 2019 in Pune, India.",
+        "refused": false
+      },
+      {
+        "id": "q03",
+        "question": "How many drones can one Heron ground station service?",
+        "expected": "4",
+        "answer": "One Heron ground station can serve up to four drones.",
+        "refused": false
+      },
+      {
+        "id": "q04",
+        "question": "How many employees does Lumora Labs have?",
+        "expected": "212",
+        "answer": "Based on the information provided, Lumora Labs has 212 employees across three offices: Pune (headquarters), Bengaluru (software and ML), and Rotterdam (European sales and support).",
+        "refused": false
+      },
+      {
+        "id": "q05",
+        "question": "How many days of paid annual leave do full-time employees get?",
+        "expected": "24 days",
+        "answer": "Full-time employees receive 24 days of paid annual leave per calendar year.",
+        "refused": false
+      }
+    ]
+  }
+}

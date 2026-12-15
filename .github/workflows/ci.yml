@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (no model downloads needed for the fast suite)
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Test
+        run: pytest -q
+      - name: Retrieval eval gate (hashing embedder)
+        env:
+          RAG_EMBEDDER: hashing
+          RAG_LLM_BACKEND: extractive
+          RAG_MIN_RELEVANCE: "0.12"
+        run: ragpipe eval --retrieval-only --out reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-${{ matrix.python-version }}
+          path: reports/
