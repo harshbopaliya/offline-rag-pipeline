@@ -102,6 +102,7 @@ docker run -p 8000:8000 offline-rag
 | `POST` | `/search` | `{query, k, mode?}` | ranked chunks with dense, BM25 and fused scores |
 | `POST` | `/ask` | `{question, k?, mode: "rag" \| "naive"}` | answer, citations (doc, section, char span), groundedness, flags, timings |
 | `POST` | `/ask/stream` | `{question, k?}` | Server-Sent Events: `sources` → `token`… → `final` |
+| `GET` | `/` | – | browser UI for asking questions |
 
 ```json
 {
@@ -119,7 +120,12 @@ docker run -p 8000:8000 offline-rag
 All settings are environment variables with the `RAG_` prefix (see `.env.example`):
 `RAG_EMBEDDER` (`st` | `hashing`), `RAG_LLM_BACKEND` (`local` | `claude` | `extractive`),
 `RAG_RETRIEVAL_MODE` (`dense` | `bm25` | `hybrid`), `RAG_TOP_K`, `RAG_MIN_RELEVANCE`,
-`RAG_CONTEXT_TOKEN_BUDGET`, `RAG_CHUNK_SIZE`, `RAG_CHUNK_OVERLAP`.
+`RAG_CONTEXT_TOKEN_BUDGET`, `RAG_CHUNK_SIZE`, `RAG_CHUNK_OVERLAP`, `RAG_LLM_MODEL`,
+`RAG_EMBED_MODEL`, `RAG_CLAUDE_MODEL`, `RAG_MAX_NEW_TOKENS`.
+
+Defaults: hybrid retrieval, top-k 4, relevance gate 0.30, a 700-token context budget, 450-character
+chunks with an 80-character overlap. Settings can also come from a `.env` file in the project root.
+The `claude` backend needs `ANTHROPIC_API_KEY` and the optional extra: `pip install -e ".[claude]"`.
 
 ## Tests
 
@@ -143,8 +149,12 @@ src/ragpipe/
   pipeline.py     orchestration + streaming
   evaluation.py   retrieval and answer metrics, naive-vs-RAG report
   api.py, cli.py  FastAPI service and command line
+  config.py       settings, read from RAG_* environment variables or .env
+  static/         the browser UI served at /
 data/corpus/      bundled knowledge base (fictional company, so the LLM can't know it)
 data/eval/        33 answerable + 3 unanswerable questions with gold documents
+data/index/       index written by `ragpipe ingest` (vectors.npy, chunks.jsonl, meta.json)
+reports/          eval output from `ragpipe eval`
 ```
 
 ## Design notes and trade-offs
@@ -157,3 +167,17 @@ data/eval/        33 answerable + 3 unanswerable questions with gold documents
   sentence with each source, so provenance doesn't depend on the model following formatting instructions.
 - **Next steps:** cross-encoder re-ranking, query rewriting for multi-hop questions, an ANN index (HNSW)
   past ~10⁵ chunks, and an LLM-as-judge faithfulness metric.
+
+## Limitations
+
+- The corpus is 10 topically distinct documents, so the retrieval numbers above are a best case.
+- Answer quality is limited by the 360M generator. Groundedness and citation checks catch many bad
+  answers, but they are not a full faithfulness measure.
+- The relevance gate catches off-topic questions. An on-topic question with no answer in the corpus
+  (the Lumora Labs stock price question above) is refused only if the model abstains.
+- The index is held in memory and rebuilt with `ragpipe ingest`. It is not a vector database.
+- The evaluation set is small (36 questions), so the percentages should be read as indicative.
+
+## License
+
+MIT, as declared in `pyproject.toml`. The repository does not include a separate LICENSE file.
